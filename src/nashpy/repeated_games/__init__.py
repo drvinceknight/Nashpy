@@ -68,10 +68,15 @@ def obtain_strategy_space(A, repetitions, row_player=True):
         A = A.T
     size_row_strategy_space, size_col_strategy_space = A.shape
     row_strategy_space = np.eye(size_row_strategy_space)
-    state_space_size = int(
-        (1 - (size_col_strategy_space * size_row_strategy_space) ** (repetitions))
-        / (1 - (size_col_strategy_space * size_row_strategy_space))
-    )
+    number_of_action_profiles = size_row_strategy_space * size_col_strategy_space
+    if number_of_action_profiles == 1:
+        # With only one action profile, there is one history before each round.
+        state_space_size = repetitions
+    else:
+        state_space_size = int(
+            (1 - number_of_action_profiles**repetitions)
+            / (1 - number_of_action_profiles)
+        )
     for strategy in itertools.product(row_strategy_space, repeat=state_space_size):
         yield {
             state: tuple(action)

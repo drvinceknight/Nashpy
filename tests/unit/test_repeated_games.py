@@ -184,6 +184,17 @@ def test_play_game_with_2_repetitions_for_3_by_2_game():
     assert expected_utilities == utilities
 
 
+def test_get_repeated_game_with_1_by_1_stage_game():
+    stage_game = nash.Game(np.array([[2]]), np.array([[-3]]))
+    repeated_game = nashpy.repeated_games.obtain_repeated_game(
+        game=stage_game, repetitions=3
+    )
+
+    row_payoffs, col_payoffs = repeated_game.payoff_matrices
+    np.testing.assert_array_equal(row_payoffs, [[6]])
+    np.testing.assert_array_equal(col_payoffs, [[-9]])
+
+
 def test_get_repeated_game_with_2_by_2_stage_game():
     """
     Checks the dimension of a repeated game.

@@ -11,6 +11,8 @@ Handle players with only one available action in introspection dynamics.
 Avoid exponential overflow and underflow in stochastic fictitious play without
 rescaling payoffs or changing the logit parameter.
 
+Handle repeated games where each player has only one available action.
+
 # v0.0.43
 
 Fix errors in introspection documentation.

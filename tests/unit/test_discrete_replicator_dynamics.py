@@ -148,6 +148,17 @@ def test_greenwood_d_less_than_zero():
     )
 
 
+def test_greenwood_d_less_than_zero_increments_smallest_errors():
+    k = np.array([0.45, 0.40, 0.35, 0.80])
+    assert np.array_equal(greenwood_quantize(k, 2), np.array([1.0, 0.0, 0.0, 1.0]))
+
+    k_multi = np.array([0.48, 0.45, 0.42, 0.40, 0.35, 0.30, 0.60])
+    assert np.array_equal(
+        greenwood_quantize(k_multi, 3),
+        np.array([1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]),
+    )
+
+
 def test_greenwood_d_greater_than_zero():
 
     k = np.array([0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8])

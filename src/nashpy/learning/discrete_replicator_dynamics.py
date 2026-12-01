@@ -37,7 +37,7 @@ def greenwood_quantize(
             return int_k
 
         if d < 0:
-            error_index = np.argpartition(errors, d)[d:]
+            error_index = np.argpartition(errors, -d - 1)[:-d]
             int_k[(error_index)] = int_k[(error_index)] + 1
             return int_k
 
